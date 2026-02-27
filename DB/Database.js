@@ -33,15 +33,19 @@ export default class Database {
     this.#pool = await mysql.createConnection(this.#info);
   }
 
-  /**
-   * 
-   * @param {*} query 
-   */
-  async query(query) {
-
-  }
-
   async #disconnect() {
     await this.#pool.end();
+  }
+
+  /**
+   *
+   * @param {import("./Query").default} query
+   */
+  async query(query) {
+    await this.#connect();
+
+    this.#pool.query(query.rawString, query.params);
+
+    await this.#disconnect();
   }
 }
