@@ -11,14 +11,14 @@ export class Query {
    */
   static from(strings, ...values) {
     const query = new Query();
-    const validValues = values.filter(Query.#isValid);
+    const validValues = values;
     let raw = "";
 
     query.#params = validValues;
 
-    strings.forEach((str) => {
-      if (str === "") {
-        raw += "?";
+    strings.forEach((str, i) => {
+      if (validValues[i] !== undefined) {
+        raw += str + "?";
       } else {
         raw += str;
       }
@@ -27,14 +27,6 @@ export class Query {
     query.#sql = raw;
 
     return query;
-  }
-
-  /**
-   * @param {string} value
-   * @returns {boolean}
-   */
-  static #isValid(value) {
-    return Boolean(value);
   }
 
   async run() {
