@@ -1,4 +1,4 @@
-import LevelEntity from "../db/level.entity.js";
+import LevelEntity from "../db/entities/level.entity.js";
 
 export default class LevelModel {
   #entity = new LevelEntity();

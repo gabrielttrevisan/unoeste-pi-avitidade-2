@@ -1,4 +1,4 @@
-import CourseEntity from "../db/course.entity.js";
+import CourseEntity from "../db/entities/course.entity.js";
 
 export default class CourseModel {
   #entity = new CourseEntity();

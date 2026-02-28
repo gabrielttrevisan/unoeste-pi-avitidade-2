@@ -1,5 +1,5 @@
-import exec from "./db/exec.js";
-import query from "./db/query.js";
+import exec from "./db/core/exec.js";
+import query from "./db/core/query.js";
 
 const e = exec`INSERT INTO course_review (stars, course_id) VALUES (${4}, ${1})`;
 

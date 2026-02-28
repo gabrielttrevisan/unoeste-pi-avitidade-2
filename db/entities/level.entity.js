@@ -1,4 +1,4 @@
-import Level from "../dto/level.dto.js";
+import Level from "../../dto/level.dto.js";
 import query from "./query.js";
 
 export default class LevelEntity {

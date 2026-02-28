@@ -1,7 +1,7 @@
-import Course from "../dto/course.dto.js";
-import Level from "../dto/level.dto.js";
-import CourseReview from "../dto/course-review.dto.js";
-import query from "./query.js";
+import Course from "../../dto/course.dto.js";
+import Level from "../../dto/level.dto.js";
+import CourseReview from "../../dto/course-review.dto.js";
+import query from "../core/query.js";
 
 export default class CourseEntity {
   async get({ limit = 10, offset = 0 } = 0) {
