@@ -1,12 +1,12 @@
-import CourseModel from "./model/course.model.js";
-import LevelModel from "./model/level.model.js";
+import exec from "./db/exec.js";
+import query from "./db/query.js";
 
-new LevelModel()
-  .get()
-  .then((levels) => console.log(levels.join(",")))
+const e = exec`INSERT INTO course_review (stars, course_id) VALUES (${4}, ${1})`;
+
+e.run()
+  .then((q) => {
+    console.log(q.insertId);
+  })
   .catch(console.error);
 
-new CourseModel()
-  .get()
-  .then((levels) => console.log(levels.join(",")))
-  .catch(console.error);
+query`SELECT * FROM course_review`.run().then(console.log).catch(console.error);

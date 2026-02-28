@@ -1,6 +1,6 @@
 import db from "./index.js";
 
-export class Query {
+export class SqlQuery {
   /** @type {string} */
   #sql = "";
   /** @type {Array.<any>} */
@@ -9,10 +9,10 @@ export class Query {
   /**
    * @param {Array.<string>} raw
    * @param  {...any} values
-   * @returns {Query}
+   * @returns {SqlQuery}
    */
   static from(strings, ...values) {
-    const query = new Query();
+    const query = new SqlQuery();
     const validValues = values;
     let raw = "";
 
@@ -32,7 +32,7 @@ export class Query {
   }
 
   /**
-   * @returns {import("mysql2/promise").QueryResult}
+   * @returns {Promise<import("mysql2/promise").QueryResult>}
    */
   async run() {
     const conn = await db.connect();
@@ -45,5 +45,5 @@ export class Query {
 }
 
 export default function query(strings, ...values) {
-  return Query.from(strings, ...values);
+  return SqlQuery.from(strings, ...values);
 }
