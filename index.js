@@ -1,12 +1,12 @@
-import exec from "./db/core/exec.js";
-import query from "./db/core/query.js";
+import express from "express";
+import handleCourseGetRoute from "./routes/course.get.route.js";
 
-const e = exec`INSERT INTO course_review (stars, course_id) VALUES (${4}, ${1})`;
+const PORT = 3004;
 
-e.run()
-  .then((q) => {
-    console.log(q.insertId);
-  })
-  .catch(console.error);
+const app = express();
 
-query`SELECT * FROM course_review`.run().then(console.log).catch(console.error);
+app.get(handleCourseGetRoute.PATH, handleCourseGetRoute);
+
+app.listen(PORT, () => {
+  console.log(`🔥 Listening on PORT ${PORT}...`);
+});

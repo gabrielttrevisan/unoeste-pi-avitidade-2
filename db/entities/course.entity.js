@@ -20,7 +20,7 @@ export default class CourseEntity {
             ON CL.id = C.level_id
 	        LEFT JOIN course_review AS CR
             ON CR.course_id = C.id
-	    GROUP BY C.id, level_name, level_desc
+	      GROUP BY C.id, level_name, level_desc
         LIMIT ${limit}
         OFFSET ${offset};`;
     const results = await q.run();

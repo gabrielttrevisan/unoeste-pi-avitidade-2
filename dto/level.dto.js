@@ -1,36 +1,24 @@
 export default class Level {
-  /** @type {bigint} */
-  #id;
+  /** @type {number} */
+  id;
   /** @type {string} */
-  #name;
+  name;
   /** @type {string|null} */
-  #description;
+  description;
 
   constructor({ id, name, description }) {
-    this.#description = description;
-    this.#id = BigInt(id);
-    this.#name = name;
-  }
-
-  get id() {
-    return this.#id;
-  }
-
-  get name() {
-    return this.#name;
-  }
-
-  get description() {
-    return this.#description;
+    this.description = description;
+    this.id = id;
+    this.name = name;
   }
 
   equals(level) {
-    return level instanceof Level && this.#id === level.#id;
+    return level instanceof Level && this.id === level.id;
   }
 
   toString() {
-    const desc = this.#description ? `"${this.#description}"` : "null";
+    const desc = this.description ? `"${this.description}"` : "null";
 
-    return `{"id":${this.#id}, "name":"${this.#name}", "description":${desc}}`;
+    return `{"id":${this.id}, "name":"${this.name}", "description":${desc}}`;
   }
 }
