@@ -3,27 +3,27 @@ import CourseReview from "./course-review.dto.js";
 
 export default class Course {
   /** @type {number} */
-  id;
+  #id;
   /** @type {string} */
-  author;
+  #author;
   /** @type {number} */
-  priceWithDiscount;
+  #priceWithDiscount;
   /** @type {number} */
-  price;
+  #price;
   /** @type {Date} */
-  startAt;
+  #startAt;
   /** @type {string} */
-  duration;
+  #duration;
   /** @type {boolean} */
-  isHighlight;
+  #isHighlight;
   /** @type {number} */
-  spotsAvailable;
+  #spotsAvailable;
   /** @type {string} */
-  description;
+  #description;
 
   /** @type {Level} */
-  level;
-  review;
+  #level;
+  #review;
 
   constructor({
     id,
@@ -44,36 +44,80 @@ export default class Course {
     if (!(review instanceof CourseReview))
       throw new TypeError("'review' must be of type CourseReview");
 
-    this.author = author;
-    this.description = description;
-    this.duration = duration / 24;
-    this.isHighlight = isHighlight === 1;
-    this.id = id;
-    this.level = level;
-    this.price = price;
-    this.priceWithDiscount = priceWithDiscount;
-    this.review = review;
-    this.spotsAvailable = spotsAvailable;
-    this.startAt = startAt instanceof Date ? startAt : new Date(startAt);
+    this.#author = author;
+    this.#description = description;
+    this.#duration = duration / 24;
+    this.#isHighlight = isHighlight === 1;
+    this.#id = id;
+    this.#level = level;
+    this.#price = parseFloat(price);
+    this.#priceWithDiscount = parseFloat(priceWithDiscount);
+    this.#review = review;
+    this.#spotsAvailable = spotsAvailable;
+    this.#startAt = startAt instanceof Date ? startAt : new Date(startAt);
+  }
+
+  get id() {
+    return this.#id;
+  }
+
+  get author() {
+    return this.#author;
+  }
+
+  get price() {
+    return this.#price;
+  }
+
+  get priceWithDiscount() {
+    return this.#priceWithDiscount;
+  }
+
+  get startAt() {
+    return this.#startAt;
+  }
+
+  get duration() {
+    return this.#duration;
+  }
+
+  get isHighlight() {
+    return this.#isHighlight;
+  }
+
+  get spotsAvailable() {
+    return this.#spotsAvailable;
+  }
+
+  get description() {
+    return this.#description;
+  }
+
+  get level() {
+    return this.#level;
+  }
+
+  get review() {
+    return this.#review;
   }
 
   equals(level) {
-    return level instanceof Course && this.id === level.id;
+    return level instanceof Course && this.#id === level.#id;
   }
 
-  toString() {
-    return `{
-      "id": ${this.id},
-      "author": "${this.author},
-      "description": "${this.description}",
-      "isHighlight": ${this.isHighlight},
-      "spotsAvailable": ${this.spotsAvailable},
-      "duration": "${this.duration}",
-      "startAt": "${this.startAt.toISOString()}",
-      "priceWithDiscount": ${this.priceWithDiscount},
-      "price": ${this.price},
-      "review": ${this.review.toString()},
-      "level": ${this.level.toString()},
-    }`;
+  serialize() {
+    return {
+      id: this.#id,
+      author: this.#author,
+      description: this.description,
+      isHighlight: this.isHighlight,
+      spotsAvailable: this.spotsAvailable,
+      duration: this.duration,
+      startAt: this.startAt.toISOString(),
+      priceWithDiscount: this.#priceWithDiscount,
+      price: this.#price,
+      review: this.#review.serialize(),
+      level: this.#level.serialize(),
+    };
   }
 }

@@ -16,9 +16,9 @@ export default class Level {
     return level instanceof Level && this.id === level.id;
   }
 
-  toString() {
-    const desc = this.description ? `"${this.description}"` : "null";
+  serialize() {
+    const desc = this.description ? this.description : null;
 
-    return `{"id":${this.id}, "name":"${this.name}", "description":${desc}}`;
+    return { id: this.id, name: this.name, description: desc };
   }
 }

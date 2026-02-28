@@ -30,8 +30,8 @@ export default async function handleCourseGetRoute(req, res) {
 
   const controller = new CourseController();
   const courses = await controller.get({
-    limit: limit ?? 10,
-    offset: offset ?? 0,
+    limit: isNaN(limit) ? 10 : limit,
+    offset: isNaN(offset) ? 0 : offset,
   });
 
   res.status(200).json({

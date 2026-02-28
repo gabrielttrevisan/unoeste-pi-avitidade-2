@@ -25,28 +25,27 @@ export default class CourseEntity {
         OFFSET ${offset};`;
     const results = await q.run();
 
-    return results.map(
-      (result) =>
-        new Course({
-          id: result.id,
-          author: result.author,
-          description: result.description,
-          duration: result.duration,
-          isHighlight: result.highlight,
-          level: new Level({
-            id: result.level_id,
-            description: result.level_desc,
-            name: result.level_name,
-          }),
-          price: result.price,
-          priceWithDiscount: result.price_with_discount,
-          review: new CourseReview({
-            count: result.reviews_count,
-            average: result.reviews_avg,
-          }),
-          spotsAvailable: result.spots_available,
-          startAt: result.start_at,
+    return results.map((result) =>
+      new Course({
+        id: result.id,
+        author: result.author,
+        description: result.description,
+        duration: result.duration,
+        isHighlight: result.highlight,
+        level: new Level({
+          id: result.level_id,
+          description: result.level_desc,
+          name: result.level_name,
         }),
+        price: result.price,
+        priceWithDiscount: result.price_with_discount,
+        review: new CourseReview({
+          count: result.reviews_count,
+          average: result.reviews_avg,
+        }),
+        spotsAvailable: result.spots_available,
+        startAt: result.start_at,
+      }).serialize(),
     );
   }
 }
