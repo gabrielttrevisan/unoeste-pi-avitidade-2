@@ -1,6 +1,6 @@
-import LevelDAO from "./db/Level.db.js";
-import query from "./db/query.js";
+import LevelModel from "./model/level.model.js";
 
-query`SELECT * FROM courses`.run().then(console.log).catch(console.error);
-
-new LevelDAO().get().then(console.log).catch(console.error);
+new LevelModel()
+  .get()
+  .then((levels) => console.log(levels.join(",")))
+  .catch(console.error);

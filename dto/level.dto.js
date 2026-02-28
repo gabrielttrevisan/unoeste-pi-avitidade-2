@@ -1,4 +1,4 @@
-export default class LevelDTO {
+export default class Level {
   #id;
   #name;
   #description;
@@ -21,6 +21,12 @@ export default class LevelDTO {
   }
 
   equals(level) {
-    return level instanceof LevelDTO && this.#id === level.#id;
+    return level instanceof Level && this.#id === level.#id;
+  }
+
+  toString() {
+    const desc = this.#description ? `"${this.#description}"` : "null";
+
+    return `{"id":${this.#id},"name":"${this.#name}","description":${desc}}`;
   }
 }
