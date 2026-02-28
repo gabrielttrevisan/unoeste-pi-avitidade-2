@@ -1,4 +1,5 @@
 import Level from "./level.dto.js";
+import CourseReview from "./course-review.dto.js";
 
 export default class Course {
   /** @type {BigInt} */
@@ -40,11 +41,14 @@ export default class Course {
     if (!(level instanceof Level))
       throw new TypeError("'level' must be of type Level");
 
+    if (!(review instanceof CourseReview))
+      throw new TypeError("'review' must be of type CourseReview");
+
     this.#author = author;
     this.#description = description;
     this.#duration = duration / 24;
     this.#isHighlight = isHighlight === 1;
-    this.#id = id;
+    this.#id = BigInt(id);
     this.#level = level;
     this.#price = price;
     this.#priceWithDiscount = priceWithDiscount;
@@ -97,6 +101,10 @@ export default class Course {
     return this.#review;
   }
 
+  equals(level) {
+    return level instanceof Course && this.#id === level.#id;
+  }
+
   toString() {
     return `{
       "id": ${this.#id},
@@ -108,7 +116,7 @@ export default class Course {
       "startAt": "${this.startAt.toISOString()}",
       "priceWithDiscount": ${this.#priceWithDiscount},
       "price": ${this.#price},
-      "review": ${JSON.stringify(this.#review)},
+      "review": ${this.#review.toString()},
       "level": ${this.#level.toString()},
     }`;
   }

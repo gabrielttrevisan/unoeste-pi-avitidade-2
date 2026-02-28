@@ -1,11 +1,15 @@
 export default class Level {
+  /** @type {bigint} */
   #id;
+  /** @type {string} */
   #name;
+  /** @type {string|null} */
   #description;
 
   constructor({ id, name, description }) {
     this.#description = description;
-    ((this.#id = id), (this.#name = name));
+    this.#id = BigInt(id);
+    this.#name = name;
   }
 
   get id() {
@@ -27,6 +31,6 @@ export default class Level {
   toString() {
     const desc = this.#description ? `"${this.#description}"` : "null";
 
-    return `{"id":${this.#id},"name":"${this.#name}","description":${desc}}`;
+    return `{"id":${this.#id}, "name":"${this.#name}", "description":${desc}}`;
   }
 }

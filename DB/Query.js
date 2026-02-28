@@ -1,7 +1,9 @@
 import db from "./index.js";
 
 export class Query {
+  /** @type {string} */
   #sql = "";
+  /** @type {Array.<any>} */
   #params = [];
 
   /**
@@ -29,6 +31,9 @@ export class Query {
     return query;
   }
 
+  /**
+   * @returns {import("mysql2/promise").QueryResult}
+   */
   async run() {
     const conn = await db.connect();
     const [result] = await conn.query(this.#sql, this.#params);

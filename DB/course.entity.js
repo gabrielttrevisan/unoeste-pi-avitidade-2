@@ -1,5 +1,6 @@
 import Course from "../dto/course.dto.js";
 import Level from "../dto/level.dto.js";
+import CourseReview from "../dto/course-review.dto.js";
 import query from "./query.js";
 
 export default class CourseEntity {
@@ -39,10 +40,10 @@ export default class CourseEntity {
           }),
           price: result.price,
           priceWithDiscount: result.price_with_discount,
-          review: {
+          review: new CourseReview({
             count: result.reviews_count,
             average: result.reviews_avg,
-          },
+          }),
           spotsAvailable: result.spots_available,
           startAt: result.start_at,
         }),
