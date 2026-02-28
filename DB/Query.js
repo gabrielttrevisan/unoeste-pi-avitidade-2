@@ -1,6 +1,8 @@
-export default class Query {
-  #raw = "";
-  #values = [];
+import db from "./index.js";
+
+export class Query {
+  #sql = "";
+  #params = [];
 
   /**
    * @param {Array.<string>} raw
@@ -12,7 +14,7 @@ export default class Query {
     const validValues = values.filter(Query.#isValid);
     let raw = "";
 
-    query.#values = validValues;
+    query.#params = validValues;
 
     strings.forEach((str) => {
       if (str === "") {
@@ -22,7 +24,7 @@ export default class Query {
       }
     });
 
-    query.#raw = raw;
+    query.#sql = raw;
 
     return query;
   }
@@ -35,13 +37,16 @@ export default class Query {
     return Boolean(value);
   }
 
-  get rawString() {
-    return this.#raw;
-  }
+  async run() {
+    const conn = await db.connect();
+    const [result] = await conn.query(this.#sql, this.#params);
 
-  get params() {
-    return structuredClone(this.#values);
+    conn.release();
+
+    return result;
   }
 }
 
-//const q = Query.from`SELECT * FROM courses WHERE vacancies > ${0}`;
+export default function query(strings, ...values) {
+  return Query.from(strings, ...values);
+}
