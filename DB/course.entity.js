@@ -1,3 +1,5 @@
+import Course from "../dto/course.dto.js";
+import Level from "../dto/level.dto.js";
 import query from "./query.js";
 
 export default class CourseEntity {
@@ -6,16 +8,44 @@ export default class CourseEntity {
       throw TypeError("Limit and offset must be of type 'number'");
 
     const q = query`
-        SELECT
+      SELECT
             C.*,
-            CL.name as level_name,
-            CL.description as level_desc
+            CL.name AS level_name,
+            CL.description AS level_desc,
+            COUNT(CR.course_id) AS reviews_count,
+            AVG(CR.stars) AS reviews_avg
         FROM courses AS C
-        INNER JOIN course_levels AS CL
-        LIMIT ${limit} 
-        OFFSET ${offset}`;
-    const result = await q.run();
+	        INNER JOIN course_levels AS CL 
+            ON CL.id = C.level_id
+	        LEFT JOIN course_review AS CR
+            ON CR.course_id = C.id
+	    GROUP BY C.id, level_name, level_desc
+        LIMIT ${limit}
+        OFFSET ${offset};`;
+    const results = await q.run();
 
-    return result;
+    return results.map(
+      (result) =>
+        new Course({
+          id: result.id,
+          author: result.author,
+          description: result.description,
+          duration: result.duration,
+          isHighlight: result.highlight,
+          level: new Level({
+            id: result.level_id,
+            description: result.level_desc,
+            name: result.level_name,
+          }),
+          price: result.price,
+          priceWithDiscount: result.price_with_discount,
+          review: {
+            count: result.reviews_count,
+            average: result.reviews_avg,
+          },
+          spotsAvailable: result.spots_available,
+          startAt: result.start_at,
+        }),
+    );
   }
 }

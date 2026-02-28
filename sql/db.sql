@@ -10,7 +10,7 @@ create table courses (
 	author varchar(128) not null,
 	price_with_discount decimal(10,2) default null,
 	price decimal(10,2) not null,
-	start_at TIMESTAMP not null,
+	start_at TIMESTAMP default current_timestamp(),
 	duration int not null,
 	highlight tinyint default 0,
 	spots_available int not null,
