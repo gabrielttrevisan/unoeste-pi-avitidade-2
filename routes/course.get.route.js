@@ -7,19 +7,10 @@ import CourseController from "../controller/course.contoller.js";
  */
 export default async function handleCourseGetRoute(req, res) {
   const rawQuery = req.query;
-  const limit = parseInt(rawQuery.limit);
-  const offset = parseInt(rawQuery.offset);
+  const limit = parseInt(rawQuery.limit ?? "10");
+  const offset = parseInt(rawQuery.offset ?? "0");
 
-  if (rawQuery.limit && (isNaN(limit) || limit < 10))
-    return res.status(400).json({
-      data: null,
-      error: {
-        code: "BAS_REQUEST",
-        message: "Invalid search params",
-      },
-    });
-
-  if (rawQuery.offset && (isNaN(offset) || offset < 0))
+  if (isNaN(limit) || limit < 10 || isNaN(offset) || offset < 0)
     return res.status(400).json({
       data: null,
       error: {
@@ -29,10 +20,7 @@ export default async function handleCourseGetRoute(req, res) {
     });
 
   const controller = new CourseController();
-  const courses = await controller.get({
-    limit: isNaN(limit) ? 10 : limit,
-    offset: isNaN(offset) ? 0 : offset,
-  });
+  const courses = await controller.get({ limit, offset });
 
   res.status(200).json({
     data: courses,
