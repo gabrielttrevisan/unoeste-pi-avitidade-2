@@ -20,4 +20,8 @@ export default class CourseModel {
   async update(course) {
     return await this.#entity.update(course);
   }
+
+  async delete(id) {
+    return await this.#entity.delete(id);
+  }
 }

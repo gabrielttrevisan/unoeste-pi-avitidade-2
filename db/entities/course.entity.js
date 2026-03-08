@@ -95,4 +95,13 @@ export default class CourseEntity {
 
     return result.affectedRows !== 1 ? false : true;
   }
+
+  async delete(id) {
+    const sql = exec`
+      DELETE FROM courses WHERE id = ${id}
+    `;
+    const result = await sql.run();
+
+    return result.affectedRows !== 1 ? false : true;
+  }
 }

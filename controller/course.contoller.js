@@ -20,4 +20,11 @@ export default class CourseController {
   async update(dto) {
     return await this.#model.update(dto);
   }
+
+  /**
+   * @param {number} id
+   */
+  async delete(id) {
+    return await this.#model.delete(id);
+  }
 }

@@ -70,7 +70,7 @@ export default async function handleCoursePutRoute(req, res) {
     });
 
   const controller = new CourseController();
-  const course = await controller.update(
+  const success = await controller.update(
     new Course({
       id,
       author,
@@ -90,7 +90,7 @@ export default async function handleCoursePutRoute(req, res) {
   );
 
   res.status(200).json({
-    data: course,
+    data: success,
     error: null,
   });
 }
