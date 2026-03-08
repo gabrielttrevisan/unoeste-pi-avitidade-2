@@ -47,6 +47,7 @@ export default class CourseEntity {
         spotsAvailable: result.spots_available,
         startAt: result.start_at,
         slug: result.slug,
+        title: result.title,
       }).serialize(),
     );
   }
