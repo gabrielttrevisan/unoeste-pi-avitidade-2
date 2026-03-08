@@ -6,4 +6,11 @@ export default class CourseModel {
   async get({ limit = 10, offset = 0 } = {}) {
     return await this.#entity.get({ limit, offset });
   }
+
+  /**
+   * @param {import("../dto/course.dto.js").default} course
+   */
+  async create(course) {
+    return await this.#entity.create(course);
+  }
 }

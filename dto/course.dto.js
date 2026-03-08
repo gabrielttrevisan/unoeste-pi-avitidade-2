@@ -20,9 +20,14 @@ export default class Course {
   #spotsAvailable;
   /** @type {string} */
   #description;
+  /** @type {string} */
+  #slug;
+  /** @type {string} */
+  #title;
 
   /** @type {Level} */
   #level;
+  /** @type {CourseReview|null} */
   #review;
 
   constructor({
@@ -33,28 +38,32 @@ export default class Course {
     startAt,
     duration,
     isHighlight,
+    hightlight,
     spotsAvailable,
     description,
     level,
     review,
+    slug,
+    title,
   }) {
     if (!(level instanceof Level))
       throw new TypeError("'level' must be of type Level");
 
-    if (!(review instanceof CourseReview))
-      throw new TypeError("'review' must be of type CourseReview");
+    if (!slug) throw new Error("A course can not have an empty slug");
 
     this.#author = author;
     this.#description = description;
-    this.#duration = duration / 24;
-    this.#isHighlight = isHighlight === 1;
+    this.#duration = duration;
+    this.#isHighlight = isHighlight === 1 || hightlight === 1;
     this.#id = id;
     this.#level = level;
     this.#price = parseFloat(price);
     this.#priceWithDiscount = parseFloat(priceWithDiscount);
-    this.#review = review;
+    this.#review = review ? review : null;
     this.#spotsAvailable = spotsAvailable;
     this.#startAt = startAt instanceof Date ? startAt : new Date(startAt);
+    this.#slug = slug;
+    this.#title = title;
   }
 
   get id() {
@@ -101,6 +110,14 @@ export default class Course {
     return this.#review;
   }
 
+  get slug() {
+    return this.#slug;
+  }
+
+  get title() {
+    return this.#title;
+  }
+
   equals(level) {
     return level instanceof Course && this.#id === level.#id;
   }
@@ -116,8 +133,36 @@ export default class Course {
       startAt: this.startAt.toISOString(),
       priceWithDiscount: this.#priceWithDiscount,
       price: this.#price,
-      review: this.#review.serialize(),
+      review: this.#review ? this.#review.serialize() : null,
       level: this.#level.serialize(),
+      title: this.#title,
     };
+  }
+
+  withId(id) {
+    return new Course({
+      id,
+      author: this.#author,
+      description: this.#description,
+      duration: this.#duration,
+      isHighlight: this.#isHighlight,
+      level: new Level({
+        id: this.#level.id,
+        description: this.#level.description,
+        name: this.#level.name,
+      }),
+      price: this.#price,
+      priceWithDiscount: this.#priceWithDiscount,
+      review: this.#review
+        ? new CourseReview({
+            average: this.#review.average,
+            count: this.#review.count,
+          })
+        : null,
+      slug: this.#slug,
+      spotsAvailable: this.#spotsAvailable,
+      startAt: this.#startAt,
+      title: this.#title,
+    });
   }
 }

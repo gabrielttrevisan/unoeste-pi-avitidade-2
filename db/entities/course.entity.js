@@ -2,6 +2,7 @@ import Course from "../../dto/course.dto.js";
 import Level from "../../dto/level.dto.js";
 import CourseReview from "../../dto/course-review.dto.js";
 import query from "../core/query.js";
+import exec from "../core/exec.js";
 
 export default class CourseEntity {
   async get({ limit = 10, offset = 0 } = 0) {
@@ -45,7 +46,32 @@ export default class CourseEntity {
         }),
         spotsAvailable: result.spots_available,
         startAt: result.start_at,
+        slug: result.slug,
       }).serialize(),
     );
+  }
+
+  /**
+   * @param {import("../../dto/course.dto.js").default} course
+   */
+  async create(course) {
+    const sql = exec`
+      INSERT INTO courses (
+        slug, author, price_with_discount,
+        price, start_at, duration, highlight,
+        spots_available, description, level_id,
+        title
+      ) VALUES (
+         ${course.slug}, ${course.author}, 
+         ${course.priceWithDiscount}, ${course.price}, 
+         ${course.startAt}, ${course.duration}, 
+         ${course.isHighlight}, ${course.spotsAvailable}, 
+         ${course.description}, ${course.level.id},
+         ${course.title}
+      )
+    `;
+    const result = await sql.run();
+
+    return course.withId(result.insertId).serialize();
   }
 }

@@ -28,4 +28,4 @@ export default async function handleCourseGetRoute(req, res) {
   });
 }
 
-handleCourseGetRoute.PATH = "/courses";
+handleCourseGetRoute.PATH = "/course";

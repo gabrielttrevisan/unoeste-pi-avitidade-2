@@ -14,9 +14,11 @@ create table courses (
 	duration int not null,
 	highlight tinyint default 0,
 	spots_available int not null,
+	title varchar(128) not null,
 	description text not null,
 	level_id int not null,
-	foreign key (level_id) references course_levels(id)
+	foreign key (level_id) references course_levels(id),
+	unique (slug),
 );
 
 create table course_review (
