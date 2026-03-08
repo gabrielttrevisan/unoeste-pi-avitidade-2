@@ -74,4 +74,25 @@ export default class CourseEntity {
 
     return course.withId(result.insertId).serialize();
   }
+
+  /**
+   * @param {import("../../dto/course.dto.js").default} course
+   */
+  async update(course) {
+    const sql = exec`
+      UPDATE courses 
+      SET
+        slug=${course.slug}, author=${course.author}, 
+        price_with_discount=${course.priceWithDiscount},
+        price=${course.price}, start_at=${course.startAt}, 
+        duration=${course.duration}, highlight=${course.isHighlight},
+        spots_available=${course.spotsAvailable}, 
+        description=${course.description}, level_id=${course.level.id},
+        title=${course.title}
+      WHERE ID = ${course.id}
+    `;
+    const result = await sql.run();
+
+    return result.affectedRows !== 1 ? false : true;
+  }
 }

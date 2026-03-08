@@ -14,7 +14,7 @@ export default async function handleCourseGetRoute(req, res) {
     return res.status(400).json({
       data: null,
       error: {
-        code: "BAS_REQUEST",
+        code: "BAD_REQUEST",
         message: "Invalid search params",
       },
     });

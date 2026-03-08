@@ -13,4 +13,11 @@ export default class CourseModel {
   async create(course) {
     return await this.#entity.create(course);
   }
+
+  /**
+   * @param {import("../dto/course.dto.js").default} course
+   */
+  async update(course) {
+    return await this.#entity.update(course);
+  }
 }

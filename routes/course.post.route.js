@@ -12,7 +12,7 @@ export default async function handleCoursePostRoute(req, res) {
     return res.status(400).json({
       data: null,
       error: {
-        code: "BAS_REQUEST",
+        code: "BAD_REQUEST",
         message: "Invalid request body",
       },
     });
@@ -60,7 +60,7 @@ export default async function handleCoursePostRoute(req, res) {
     return res.status(400).json({
       data: null,
       error: {
-        code: "BAS_REQUEST",
+        code: "BAD_REQUEST",
         message: "Invalid body params",
       },
     });
@@ -80,6 +80,7 @@ export default async function handleCoursePostRoute(req, res) {
       slug,
       spotsAvailable,
       startAt,
+      title,
     }),
   );
 

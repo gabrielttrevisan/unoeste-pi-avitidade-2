@@ -13,4 +13,11 @@ export default class CourseController {
   async create(dto) {
     return await this.#model.create(dto);
   }
+
+  /**
+   * @param {import("../dto/course.dto.js").default} course
+   */
+  async update(dto) {
+    return await this.#model.update(dto);
+  }
 }
