@@ -136,6 +136,7 @@ export default class Course {
       review: this.#review ? this.#review.serialize() : null,
       level: this.#level.serialize(),
       title: this.#title,
+      slug: this.#slug,
     };
   }
 
