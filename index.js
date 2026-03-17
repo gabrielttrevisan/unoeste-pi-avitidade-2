@@ -1,8 +1,5 @@
 import express from "express";
-import handleCourseGetRoute from "./routes/course.get.route.js";
-import handleCoursePostRoute from "./routes/course.post.route.js";
-import handleCoursePutRoute from "./routes/course.put.route.js";
-import handleCourseDeleteRoute from "./routes/course.delete.route.js";
+import courseRouter from "./routers/course.router.js";
 
 const PORT = 3004;
 
@@ -11,10 +8,27 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-app.get(handleCourseGetRoute.PATH, handleCourseGetRoute);
-app.post(handleCoursePostRoute.PATH, handleCoursePostRoute);
-app.put(handleCoursePutRoute.PATH, handleCoursePutRoute);
-app.delete(handleCourseDeleteRoute.PATH, handleCourseDeleteRoute);
+app.use("/course", courseRouter);
+
+app.use((_, res) => {
+  res.status(404).json({
+    data: null,
+    error: {
+      code: "NOT_FOUND",
+      message: "Resource Not Found",
+    },
+  });
+});
+
+app.use((err, _req, res, _next) => {
+  res.status(500).json({
+    data: null,
+    error: {
+      code: "INTERNAL_SERVER_ERROR",
+      message: err.message ?? "Internal Server Error",
+    },
+  });
+});
 
 app.listen(PORT, () => {
   console.log(`🔥 Listening on PORT ${PORT}...`);
