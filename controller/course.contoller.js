@@ -1,10 +1,7 @@
-import Course from "../dto/course.dto.js";
 import Level from "../dto/level.dto.js";
 import CourseModel from "../model/course.model.js";
 
 export default class CourseController {
-  #model = new CourseModel();
-
   constructor() {
     this.get = this.get.bind(this);
     this.create = this.create.bind(this);
@@ -31,7 +28,7 @@ export default class CourseController {
         },
       });
 
-    const courses = await this.#model.get({ limit, offset });
+    const courses = await new CourseModel().get({ limit, offset });
 
     res.status(200).json({
       data: courses,
@@ -102,23 +99,21 @@ export default class CourseController {
         },
       });
 
-    const course = await await this.#model.create(
-      new Course({
-        author,
-        description,
-        duration,
-        isHighlight,
-        level: new Level({
-          id: levelId,
-        }),
-        price,
-        priceWithDiscount,
-        slug,
-        spotsAvailable,
-        startAt,
-        title,
+    const course = await new CourseModel({
+      author,
+      description,
+      duration,
+      isHighlight,
+      level: new Level({
+        id: levelId,
       }),
-    );
+      price,
+      priceWithDiscount,
+      slug,
+      spotsAvailable,
+      startAt,
+      title,
+    }).create();
 
     res.status(200).json({
       data: course,
@@ -151,6 +146,7 @@ export default class CourseController {
       });
 
     const { id } = req.params;
+    const parsedId = id ? parseInt(id) : undefined;
 
     const {
       author,
@@ -167,9 +163,9 @@ export default class CourseController {
     } = req.body;
 
     if (
-      !id ||
-      typeof id !== "number" ||
-      id <= 0 ||
+      !parsedId ||
+      typeof parsedId !== "number" ||
+      parsedId <= 0 ||
       !author ||
       typeof author !== "string" ||
       !description ||
@@ -203,24 +199,22 @@ export default class CourseController {
         },
       });
 
-    const success = await this.#model.update(
-      new Course({
-        id,
-        author,
-        description,
-        duration,
-        isHighlight,
-        level: new Level({
-          id: levelId,
-        }),
-        price,
-        priceWithDiscount,
-        slug,
-        spotsAvailable,
-        startAt,
-        title,
+    const success = await new CourseModel({
+      id,
+      author,
+      description,
+      duration,
+      isHighlight,
+      level: new Level({
+        id: levelId,
       }),
-    );
+      price,
+      priceWithDiscount,
+      slug,
+      spotsAvailable,
+      startAt,
+      title,
+    }).update();
 
     res.status(200).json({
       data: success,
@@ -244,8 +238,9 @@ export default class CourseController {
       });
 
     const { id } = req.params;
+    const parsedId = id ? parseInt(id) : undefined;
 
-    if (!id || typeof id !== "number" || id <= 0)
+    if (!parsedId || typeof parsedId !== "number" || parsedId <= 0)
       return res.status(400).json({
         data: null,
         error: {
@@ -254,7 +249,7 @@ export default class CourseController {
         },
       });
 
-    const success = await this.#model.delete(id);
+    const success = await new CourseModel({ id }).delete();
 
     res.status(200).json({
       data: success,

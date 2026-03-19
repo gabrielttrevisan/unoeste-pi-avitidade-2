@@ -5,12 +5,21 @@ export class SqlFragment {
   #params = [];
 
   /**
+   * @param {string} sql
+   * @param {Array.<any>} params
+   */
+  constructor(sql, params) {
+    this.#sql = sql;
+    this.#params = params;
+  }
+
+  /**
    * @param {Array.<string>} raw
    * @param  {...any} values
    * @returns {SqlExecutable}
    */
   static from(strings, ...values) {
-    const query = new SqlExecutable();
+    const query = new SqlFragment();
     const validValues = values;
     let raw = "";
 

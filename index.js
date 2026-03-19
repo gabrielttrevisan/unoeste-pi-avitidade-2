@@ -21,6 +21,8 @@ app.use((_, res) => {
 });
 
 app.use((err, _req, res, _next) => {
+  console.error(err);
+
   res.status(500).json({
     data: null,
     error: {
