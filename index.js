@@ -1,14 +1,20 @@
 import express from "express";
+import cors from "cors";
 import courseRouter from "./routers/course.router.js";
+import levelRouter from "./routers/level.router.js";
 
 const PORT = 3004;
 
-const app = express();
+const app = express({
+  origin: "http://localhost:3000",
+});
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(cors());
 
 app.use("/course", courseRouter);
+app.use("/level", levelRouter);
 
 app.use((_, res) => {
   res.status(404).json({
